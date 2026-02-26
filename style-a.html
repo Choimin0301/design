@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style A: Cozy Cream</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%; overflow: hidden;
+    background: #fdf6ec;
+    font-family: 'Noto Sans KR', 'Nunito', sans-serif;
+  }
+
+  .slide {
+    width: 100vw; height: 100vh; height: 100dvh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    background: #fdf6ec;
+  }
+
+  /* Soft blobs */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.5;
+  }
+  .blob-1 { width: 400px; height: 400px; background: #f9c5a7; top: -100px; right: -80px; }
+  .blob-2 { width: 350px; height: 350px; background: #b5dfd7; bottom: -80px; left: -80px; }
+  .blob-3 { width: 250px; height: 250px; background: #f7dba2; top: 50%; left: 30%; transform: translate(-50%, -50%); }
+
+  /* Decorative fish & cat emojis */
+  .deco {
+    position: absolute;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    opacity: 0;
+    animation: float 1s ease forwards;
+  }
+  .deco-1 { top: 12%; left: 8%; animation-delay: 0.8s; }
+  .deco-2 { top: 18%; right: 12%; animation-delay: 1s; }
+  .deco-3 { bottom: 20%; left: 10%; animation-delay: 1.2s; }
+  .deco-4 { bottom: 15%; right: 8%; animation-delay: 1.4s; }
+
+  @keyframes float {
+    to { opacity: 0.7; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(15px); }
+  }
+
+  /* Content */
+  .content {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+  }
+
+  .tag {
+    display: inline-block;
+    background: #f9c5a7;
+    color: #c05c2e;
+    font-size: clamp(0.65rem, 1.2vw, 0.8rem);
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.35em 1em;
+    border-radius: 999px;
+    margin-bottom: clamp(1rem, 2vw, 1.5rem);
+    opacity: 0;
+    animation: rise 0.7s 0.2s ease forwards;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    font-weight: 900;
+    color: #3d2b1f;
+    line-height: 1.1;
+    margin-bottom: clamp(0.5rem, 1.5vw, 1rem);
+    opacity: 0;
+    animation: rise 0.7s 0.4s ease forwards;
+  }
+
+  h1 span { color: #e07b3e; }
+
+  .subtitle {
+    font-size: clamp(0.85rem, 1.8vw, 1.2rem);
+    color: #7a6050;
+    font-weight: 500;
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    opacity: 0;
+    animation: rise 0.7s 0.6s ease forwards;
+  }
+
+  .pills {
+    display: flex; gap: 0.75rem; flex-wrap: wrap;
+    justify-content: center;
+    opacity: 0;
+    animation: rise 0.7s 0.8s ease forwards;
+  }
+
+  .pill {
+    background: white;
+    border: 2px solid #e8d5c4;
+    color: #7a6050;
+    font-size: clamp(0.7rem, 1.2vw, 0.85rem);
+    font-weight: 600;
+    padding: 0.4em 1em;
+    border-radius: 999px;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Bottom label */
+  .label {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    color: #b5a090;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="deco deco-1">🐟</div>
+  <div class="deco deco-2">🐱</div>
+  <div class="deco deco-3">🎣</div>
+  <div class="deco deco-4">🐠</div>
+
+  <div class="content">
+    <div class="tag">🎮 힐링 낚시 게임</div>
+    <h1>고양이 <span>낚시</span></h1>
+    <p class="subtitle">고양이들과 함께하는 따뜻하고 평화로운 낚시 여행</p>
+    <div class="pills">
+      <span class="pill">🐾 귀여운 고양이들</span>
+      <span class="pill">🐟 다양한 물고기</span>
+      <span class="pill">✨ 힐링 경험</span>
+    </div>
+  </div>
+
+  <div class="label">Style A · Cozy Cream</div>
+</div>
+</body>
+</html>
